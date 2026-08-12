@@ -1,5 +1,4 @@
 const express = require("express");
-const { readFile } = require("node:fs");
 const fs = require("node:fs/promises");
 const app = express();
 app.use(express.json());
@@ -70,27 +69,27 @@ app.delete("/user/:id", async (req, res) => {
 });
 
 // Create an API that gets a user by their name.
-app.get("/user/:getByName", async (req, res) => {
-  let data = await fs.readFile("./users.json", { encoding: "utf-8" });
+// app.get("/user/:getByName", async (req, res) => {
+//   let data = await fs.readFile("./users.json", { encoding: "utf-8" });
 
-  data = JSON.parse(data);
-  const getByName = req.params.getByName;
+//   data = JSON.parse(data);
+//   const getByName = req.params.getByName;
 
-  const user = data.find(
-    (item) => item.name.toLowerCase() == getByName.toLowerCase(),
-  );
+//   const user = data.find(
+//     (item) => item.name.toLowerCase() == getByName.toLowerCase(),
+//   );
 
-  if (!user) {
-    return res.send({
-      message: "User name not found",
-      success: false,
-    });
-  }
+//   if (!user) {
+//     return res.send({
+//       message: "User name not found",
+//       success: false,
+//     });
+//   }
 
-  return res.send({
-    user,
-  });
-});
+//   return res.send({
+//     user,
+//   });
+// });
 
 // Create an API that gets all users from the JSON file.
 app.get("/user", async (req, res) => {
@@ -111,7 +110,7 @@ app.get("/user/filter", async (req, res) => {
 
   const users = data.filter((item) => item.age >= minAge);
 
-  if (users) {
+  if (users.length === 0 ) {
     return res.send({
       message: "no user found",
       success: false,
@@ -125,19 +124,19 @@ app.get("/user/filter", async (req, res) => {
 
 //Create an API that gets User by ID.
 app.get("/user/:id", async (req, res) => {
-  let data = await readFile("./users.json", { encoding: "utf-38" });
+  let data = await fs.readFile("./users.json", { encoding: "utf-8" });
   data = JSON.parse(data);
-  const id = req.parsams.id;
-  user = find((item) => item.id == id);
+  const id = req.params.id;
+  const user = data.find((item) => item.id == id);
 
   if (!user) {
-    return req.send({
+    return res.send({
       message: "User not found",
       success: false,
     });
   }
 
-  return req.send(user);
+  return res.send(user);
 });
 
 app.listen(3000, () => {
